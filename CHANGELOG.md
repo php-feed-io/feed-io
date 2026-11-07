@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 ### Fixed
+- fix: keep links with a non-HTTP scheme such as `magnet:` or `mailto:` as they are instead of prefixing them with the feed host (nextcloud/news#3840)
 
 ## Released
 ## [v7.0.0-beta.1] - 2026-10-31

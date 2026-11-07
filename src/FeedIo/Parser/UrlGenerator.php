@@ -13,7 +13,7 @@ class UrlGenerator
      */
     public function getAbsolutePath(string $path, ?string $host = null): string
     {
-        if (! parse_url($path, PHP_URL_HOST) && $host) {
+        if (! parse_url($path, PHP_URL_HOST) && ! parse_url($path, PHP_URL_SCHEME) && $host) {
             return $this->generateAbsolutePath($host, $path);
         }
         return $path;

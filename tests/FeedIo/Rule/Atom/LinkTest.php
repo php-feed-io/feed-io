@@ -213,4 +213,18 @@ class LinkTest extends TestCase
         
         $this->assertEquals('https://example.com/', $item->getLink());
     }
+
+    public function testNonHttpSchemeIsNotModified()
+    {
+        $item = new Item();
+        $item->setLink('https://example.com/original.html');
+        $document = new \DOMDocument();
+
+        $link = $document->createElement('link');
+        $link->setAttribute('href', 'magnet:?xt=urn:btih:3434&dn=Example.File.Name');
+        $link->setAttribute('rel', 'alternate');
+        $this->object->setProperty($item, $link);
+
+        $this->assertEquals('magnet:?xt=urn:btih:3434&dn=Example.File.Name', $item->getLink());
+    }
 }

@@ -23,6 +23,15 @@ class UrlGeneratorTest extends TestCase
         );
     }
 
+    public function testGetAbsolutePathKeepsNonHttpScheme()
+    {
+        $urlGenerator = new UrlGenerator();
+        $this->assertEquals(
+            'magnet:?xt=urn:btih:3434',
+            $urlGenerator->getAbsolutePath('magnet:?xt=urn:btih:3434', 'http://localhost')
+        );
+    }
+
     public function testGenerateAbsolutePath()
     {
         $urlGenerator = new UrlGenerator();

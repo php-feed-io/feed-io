@@ -18,7 +18,7 @@ class Link extends RuleAbstract
     public function setProperty(NodeInterface $node, \DOMElement $element): void
     {
         $nodeValue = trim($element->nodeValue);
-        if (parse_url($nodeValue, PHP_URL_HOST) == null) {
+        if (parse_url($nodeValue, PHP_URL_HOST) == null && parse_url($nodeValue, PHP_URL_SCHEME) == null) {
             $nodeValue = $node->getHostFromLink(). $nodeValue;
         }
         $node->setLink($nodeValue);

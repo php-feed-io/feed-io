@@ -29,7 +29,7 @@ class Link extends BaseLink
         || is_null($node->getLink())
         ) {
             $href = trim($element->getAttribute('href'));
-            if (parse_url($href, PHP_URL_HOST) == null) {
+            if (parse_url($href, PHP_URL_HOST) == null && parse_url($href, PHP_URL_SCHEME) == null) {
                 $baseUrl = $node->getHostFromLink();
                 if ($baseUrl !== null) {
                     // Add slash if href doesn't start with one
