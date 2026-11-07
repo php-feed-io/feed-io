@@ -84,4 +84,15 @@ class LinkTest extends TestCase
         $this->object->setProperty($item, new \DOMElement('link', $relativeUrl));
         $this->assertEquals($expectedUrl, $item->getLink());
     }
+
+    public function testSetWithNonHttpScheme()
+    {
+        $item = new Item();
+        $item->setLink('https://example.com/base');
+
+        $magnet = 'magnet:?xt=urn:btih:3434';
+
+        $this->object->setProperty($item, new \DOMElement('link', $magnet));
+        $this->assertEquals($magnet, $item->getLink());
+    }
 }
