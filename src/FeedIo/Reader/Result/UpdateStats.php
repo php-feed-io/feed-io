@@ -135,11 +135,11 @@ class UpdateStats
     {
         $intervals = $this->intervals;
         $count     = count($intervals);
-        
+
         if ($count === 0) {
             return 0;
         }
-        
+
         sort($intervals);
 
         // some feeds could have very old historic
@@ -167,11 +167,11 @@ class UpdateStats
     {
         $intervals = $this->intervals;
         $count     = count($intervals);
-        
+
         if ($count === 0) {
             return 0;
         }
-        
+
         sort($intervals);
 
         $num = (int) floor($count / 2);
@@ -187,7 +187,7 @@ class UpdateStats
      * Returns the timestamp of the newest item in the feed.
      * The value is capped at the current time to prevent future dates from being used.
      * If the feed has no items with valid timestamps, returns the feed's last modified timestamp.
-     * 
+     *
      * @return int Unix timestamp of the newest item (in seconds since epoch)
      */
     public function getNewestItemDate(): int
