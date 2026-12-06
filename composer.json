@@ -25,7 +25,7 @@
         "ext-libxml": "*",
         "psr/log": "~1.0|~2.0|~3.0",
         "php-http/httplug": "^2.3",
-        "nyholm/psr7": "^1.5",
+        "nyholm/psr7": "^1.8",
         "php-http/discovery": "^1.14",
         "psr/http-client-implementation": "*"
     },
@@ -35,7 +35,7 @@
         "phpstan/phpstan": "^2.3.4",
         "friendsofphp/php-cs-fixer": "^3.95",
         "php-http/mock-client": "^1.5",
-        "rector/rector": "^2.8",
+        "rector/rector": "^2.9",
         "php-http/guzzle7-adapter": "^1.1"
     },
     "suggest": {
