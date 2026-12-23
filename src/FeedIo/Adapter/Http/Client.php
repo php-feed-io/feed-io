@@ -189,7 +189,9 @@ class Client implements ClientInterface
             'authorization',
             'proxy-authorization',
             'cookie',
+            'cookie2',
             'set-cookie',
+            'set-cookie2',
         ];
 
         foreach (array_keys($headers) as $headerName) {
