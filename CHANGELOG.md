@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- RSS Author generation now follows the RSS 2.0 email-first format, while preserving name-only fallback behavior.(#180)
 
 ### Fixed
 

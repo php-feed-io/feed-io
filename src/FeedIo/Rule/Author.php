@@ -22,7 +22,17 @@ class Author extends RuleAbstract
     {
         if ($node instanceof ItemInterface) {
             $author = $node->newAuthor();
-            $author->setName($element->nodeValue);
+            $value = trim($element->nodeValue);
+
+            if (preg_match('/^([^\s()]+@[^\s()]+)\s*\(([^()]*)\)$/', $value, $matches)) {
+                $author->setEmail(trim($matches[1]));
+                $author->setName(trim($matches[2]));
+            } elseif (preg_match('/^[^\s()]+@[^\s()]+$/', $value)) {
+                $author->setEmail($value);
+            } else {
+                $author->setName($value);
+            }
+
             $node->addAuthor($author);
         }
     }
@@ -61,7 +71,18 @@ class Author extends RuleAbstract
         }
 
         if ($author !== null) {
-            $rootElement->appendChild($document->createElement($this->getNodeName(), $author->getName()));
+            $email = $author->getEmail();
+            $name = $author->getName();
+
+            if ($email !== null && $email !== '' && $name !== null && $name !== '') {
+                $value = $email.' ('.$name.')';
+            } elseif ($email !== null && $email !== '') {
+                $value = $email;
+            } else {
+                $value = $name;
+            }
+
+            $rootElement->appendChild($document->createElement($this->getNodeName(), $value));
         }
     }
 }

@@ -37,6 +37,32 @@ class AuthorTest extends TestCase
         $this->assertEquals(self::AUTHOR, $item->getAuthor()->getName());
     }
 
+    public function testSetEmailAndNameFromEmailFirstFormat()
+    {
+        $item = new Item();
+
+        $this->object->setProperty(
+            $item,
+            new \DOMElement('author', 'john.doe@example.com (John Doe)')
+        );
+
+        $this->assertSame('john.doe@example.com', $item->getAuthor()->getEmail());
+        $this->assertSame('John Doe', $item->getAuthor()->getName());
+    }
+
+    public function testSetEmailOnly()
+    {
+        $item = new Item();
+
+        $this->object->setProperty(
+            $item,
+            new \DOMElement('author', 'john.doe@example.com')
+        );
+
+        $this->assertSame('john.doe@example.com', $item->getAuthor()->getEmail());
+        $this->assertNull($item->getAuthor()->getName());
+    }
+
     public function testSetKeepsEveryAuthorAndGetAuthorReturnsTheLast()
     {
         $item = new Item();
@@ -68,6 +94,41 @@ class AuthorTest extends TestCase
         $document->appendChild($rootElement);
 
         $this->assertXmlStringEqualsXmlString('<feed><author>'.self::AUTHOR.'</author></feed>', $document->saveXML());
+    }
+
+    public function testCreateElementUsesEmailAndName()
+    {
+        $item = new Item();
+        $author = new \FeedIo\Feed\Item\Author();
+        $author->setEmail('john.doe@example.com');
+        $author->setName('John Doe');
+        $item->setAuthor($author);
+
+        $document = new \DOMDocument();
+        $rootElement = $document->createElement('item');
+        $this->object->apply($document, $rootElement, $item);
+
+        $this->assertSame(
+            'john.doe@example.com (John Doe)',
+            $rootElement->firstChild->nodeValue
+        );
+    }
+
+    public function testCreateElementUsesEmailOnly()
+    {
+        $item = new Item();
+        $author = new \FeedIo\Feed\Item\Author();
+        $author->setEmail('john.doe@example.com');
+        $item->setAuthor($author);
+
+        $document = new \DOMDocument();
+        $rootElement = $document->createElement('item');
+        $this->object->apply($document, $rootElement, $item);
+
+        $this->assertSame(
+            'john.doe@example.com',
+            $rootElement->firstChild->nodeValue
+        );
     }
 
     public function testCreateSingleElementForMultipleAuthors()
