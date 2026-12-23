@@ -24,25 +24,32 @@ class Client implements ClientInterface
     /**
      * @param string $url
      * @param DateTime|null $modifiedSince
+     * @param array<string, string|string[]> $headers
      * @return ResponseInterface
      * @throws ClientExceptionInterface
      */
-    public function getResponse(string $url, ?DateTime $modifiedSince = null): ResponseInterface
+    public function getResponse(
+        string $url,
+        ?DateTime $modifiedSince = null,
+        array $headers = []
+    ): ResponseInterface
     {
-        if ($modifiedSince) {
-            $headResponse = $this->request('HEAD', $url, $modifiedSince);
+        $headers = $this->mergeHeaders($headers, $modifiedSince);
+
+        if ($this->hasConditionalHeader($headers)) {
+            $headResponse = $this->request('HEAD', $url, $headers);
             if (304 === $headResponse->getStatusCode()) {
                 return $headResponse;
             }
         }
 
-        return $this->request('GET', $url, $modifiedSince);
+        return $this->request('GET', $url, $headers);
     }
 
     /**
      * @param string $method
      * @param string $url
-     * @param DateTime|null $modifiedSince
+     * @param array<string, string|string[]> $headers
      * @param int $redirectCount
      * @return ResponseInterface
      * @throws ClientExceptionInterface
@@ -50,7 +57,7 @@ class Client implements ClientInterface
     protected function request(
         string $method,
         string $url,
-        ?DateTime $modifiedSince = null,
+        array $headers = [],
         int $redirectCount = 0
     ): ResponseInterface {
         if ($redirectCount >= self::MAX_REDIRECTS) {
@@ -58,12 +65,6 @@ class Client implements ClientInterface
                 new \Nyholm\Psr7\Response(508, [], 'Too many redirects'),
                 0
             );
-        }
-
-        $headers = [];
-
-        if ($modifiedSince) {
-            $headers['If-Modified-Since'] = $modifiedSince->format(DateTime::RFC2822);
         }
 
         $request = new Request($method, $url, $headers);
@@ -84,7 +85,7 @@ class Client implements ClientInterface
                     $method,
                     $url,
                     $psrResponse,
-                    $modifiedSince,
+                    $headers,
                     $redirectCount,
                     $duration
                 );
@@ -95,7 +96,7 @@ class Client implements ClientInterface
                     $redirectMethod,
                     $url,
                     $psrResponse,
-                    $modifiedSince,
+                    $headers,
                     $redirectCount,
                     $duration
                 );
@@ -112,7 +113,7 @@ class Client implements ClientInterface
      * @param string $method
      * @param string $currentUrl
      * @param \Psr\Http\Message\ResponseInterface $psrResponse
-     * @param DateTime|null $modifiedSince
+     * @param array<string, string|string[]> $headers
      * @param int $redirectCount
      * @param float $duration Duration of the redirect request (used for error reporting)
      * @return ResponseInterface
@@ -122,7 +123,7 @@ class Client implements ClientInterface
         string $method,
         string $currentUrl,
         \Psr\Http\Message\ResponseInterface $psrResponse,
-        ?DateTime $modifiedSince,
+        array $headers,
         int $redirectCount,
         float $duration
     ): ResponseInterface {
@@ -135,7 +136,90 @@ class Client implements ClientInterface
         // Handle relative URLs
         $redirectUrl = $this->resolveRedirectUrl($currentUrl, $location);
 
-        return $this->request($method, $redirectUrl, $modifiedSince, $redirectCount + 1);
+        if (!$this->isSameOrigin($currentUrl, $redirectUrl)) {
+            $headers = $this->stripSensitiveHeaders($headers);
+        }
+
+        return $this->request($method, $redirectUrl, $headers, $redirectCount + 1);
+    }
+
+    /**
+     * @param array<string, string|string[]> $headers
+     * @return array<string, string|string[]>
+     */
+    private function mergeHeaders(array $headers, ?DateTime $modifiedSince): array
+    {
+        if ($modifiedSince && !$this->hasHeader($headers, 'If-Modified-Since')) {
+            $headers['If-Modified-Since'] = $modifiedSince->format(DateTime::RFC2822);
+        }
+
+        return $headers;
+    }
+
+    /**
+     * @param array<string, string|string[]> $headers
+     */
+    private function hasConditionalHeader(array $headers): bool
+    {
+        return $this->hasHeader($headers, 'If-Modified-Since')
+            || $this->hasHeader($headers, 'If-None-Match');
+    }
+
+    /**
+     * @param array<string, string|string[]> $headers
+     */
+    private function hasHeader(array $headers, string $name): bool
+    {
+        foreach (array_keys($headers) as $headerName) {
+            if (strtolower((string) $headerName) === strtolower($name)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param array<string, string|string[]> $headers
+     * @return array<string, string|string[]>
+     */
+    private function stripSensitiveHeaders(array $headers): array
+    {
+        $sensitive = [
+            'authorization',
+            'proxy-authorization',
+            'cookie',
+            'set-cookie',
+        ];
+
+        foreach (array_keys($headers) as $headerName) {
+            if (in_array(strtolower((string) $headerName), $sensitive, true)) {
+                unset($headers[$headerName]);
+            }
+        }
+
+        return $headers;
+    }
+
+    private function isSameOrigin(string $currentUrl, string $redirectUrl): bool
+    {
+        $current = parse_url($currentUrl);
+        $redirect = parse_url($redirectUrl);
+
+        if (!is_array($current) || !is_array($redirect)) {
+            return false;
+        }
+
+        $currentScheme = strtolower($current['scheme'] ?? '');
+        $redirectScheme = strtolower($redirect['scheme'] ?? '');
+        $currentHost = strtolower($current['host'] ?? '');
+        $redirectHost = strtolower($redirect['host'] ?? '');
+        $currentPort = $current['port'] ?? ('https' === $currentScheme ? 443 : 80);
+        $redirectPort = $redirect['port'] ?? ('https' === $redirectScheme ? 443 : 80);
+
+        return $currentScheme === $redirectScheme
+            && $currentHost === $redirectHost
+            && (int) $currentPort === (int) $redirectPort;
     }
 
     /**
