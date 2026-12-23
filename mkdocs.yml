@@ -9,11 +9,13 @@ nav:
   - Home: index.md
   - Code Quality: codecontributions.md
   - Specification: specifications-support.md
+  - Maintenance: maintenance.md
   - Upgrade:
       - Upgrade to v3: upgrades/UPGRADE-3.0.md
       - Upgrade to v4: upgrades/UPGRADE-4.0.md
       - Upgrade to v5: upgrades/UPGRADE-5.0.md
       - Upgrade to v6: upgrades/UPGRADE-6.0.md
+      - Upgrade to v7: upgrades/UPGRADE-7.0.md
 
 markdown_extensions:
   - pymdownx.highlight:
