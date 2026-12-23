@@ -10,10 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 ### Fixed
-- Respect the configured minimum delay when computing the next feed update (#151)
-- fix: keep links with a non-HTTP scheme such as `magnet:` or `mailto:` as they are instead of prefixing them with the feed host (nextcloud/news#3840)
 
 ## Released
+## [v7.0.0] - 2026-12-23
+### Fixed
+- fix: keep links with a non-HTTP scheme such as `magnet:` or `mailto:` as they are instead of prefixing them with the feed host (nextcloud/news#3840)
+
+## [v7.0.0-beta.2] - 2026-12-01
+### Fixed
+- Respect the configured minimum delay when computing the next feed update (#151)
+
 ## [v7.0.0-beta.1] - 2026-10-31
 ### Changed
 - Add isPermaLink=false support to setPublicId() - (#103)
