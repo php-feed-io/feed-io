@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "82a6af6e0000b7b9a3e893a5d46c7d26",
+    "content-hash": "fcb62fbeb0dec67b87c327031ef24e3b",
     "packages": [
         {
             "name": "nyholm/psr7",
@@ -691,16 +691,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
                 "shasum": ""
             },
             "require": {
@@ -752,7 +752,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.2"
             },
             "funding": [
                 {
@@ -764,20 +764,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00"
+            "time": "2026-12-15T21:34:37+00:00"
         },
         {
             "name": "composer/xdebug-handler",
-            "version": "3.1.0",
+            "version": "3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/xdebug-handler.git",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478"
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/9ade436e94b5a869a88b8306d993c25538d3b478",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478",
+                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/8a9661d2e7868e86a1f1233bbfee5808ca69505a",
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a",
                 "shasum": ""
             },
             "require": {
@@ -814,7 +814,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/xdebug-handler/issues",
-                "source": "https://github.com/composer/xdebug-handler/tree/3.1.0"
+                "source": "https://github.com/composer/xdebug-handler/tree/3.1.1"
             },
             "funding": [
                 {
@@ -826,7 +826,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-25T19:20:28+00:00"
+            "time": "2026-12-15T11:02:00+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
@@ -1112,22 +1112,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.1",
+            "version": "7.19.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.8",
+                "guzzlehttp/promises": "^2.6.5",
+                "guzzlehttp/psr7": "^2.13.9",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -1220,7 +1220,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
             },
             "funding": [
                 {
@@ -1236,20 +1236,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T00:46:39+00:00"
+            "time": "2026-12-26T16:10:38+00:00"
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.2",
+            "version": "2.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
                 "shasum": ""
             },
             "require": {
@@ -1304,7 +1304,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.2"
+                "source": "https://github.com/guzzle/promises/tree/2.6.5"
             },
             "funding": [
                 {
@@ -1320,20 +1320,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:45:23+00:00"
+            "time": "2026-12-26T16:04:05+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.8",
+            "version": "2.13.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
                 "shasum": ""
             },
             "require": {
@@ -1423,7 +1423,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
             },
             "funding": [
                 {
@@ -1439,20 +1439,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:28+00:00"
+            "time": "2026-12-26T16:05:29+00:00"
         },
         {
             "name": "monolog/monolog",
-            "version": "3.13.0",
+            "version": "3.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/monolog.git",
-                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac"
+                "reference": "e371dd283fca4d46506428fef72ba85f49b60530"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
-                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
+                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/e371dd283fca4d46506428fef72ba85f49b60530",
+                "reference": "e371dd283fca4d46506428fef72ba85f49b60530",
                 "shasum": ""
             },
             "require": {
@@ -1465,7 +1465,7 @@
             "require-dev": {
                 "aws/aws-sdk-php": "^3.0",
                 "doctrine/couchdb": "~1.0@dev",
-                "elasticsearch/elasticsearch": "^7 || ^8",
+                "elasticsearch/elasticsearch": "^7 || ^8 || ^9",
                 "ext-json": "*",
                 "graylog2/gelf-php": "^1.4.2 || ^2.0",
                 "guzzlehttp/guzzle": "^7.4.5",
@@ -1477,10 +1477,10 @@
                 "phpstan/phpstan-deprecation-rules": "^2",
                 "phpstan/phpstan-strict-rules": "^2",
                 "phpunit/phpunit": "^10.5.17 || ^11.0.7",
-                "predis/predis": "^1.1 || ^2",
+                "predis/predis": "^1.1 || ^2 || ^3",
                 "psr/clock": "^1.0",
                 "rollbar/rollbar": "^4.0",
-                "ruflin/elastica": "^7 || ^8",
+                "ruflin/elastica": "^7 || ^8 || ^9",
                 "symfony/mailer": "^5.4 || ^6",
                 "symfony/mime": "^5.4 || ^6"
             },
@@ -1532,7 +1532,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/monolog/issues",
-                "source": "https://github.com/Seldaek/monolog/tree/3.13.0"
+                "source": "https://github.com/Seldaek/monolog/tree/3.14.0"
             },
             "funding": [
                 {
@@ -1544,7 +1544,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T10:43:05+00:00"
+            "time": "2026-12-15T21:55:19+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -2040,11 +2040,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/bbf7021779e4d878e07921175373886dc8464944",
+                "reference": "bbf7021779e4d878e07921175373886dc8464944",
                 "shasum": ""
             },
             "require": {
@@ -2100,7 +2100,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00"
+            "time": "2026-12-21T22:18:31+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -3207,16 +3207,16 @@
         },
         {
             "name": "rector/rector",
-            "version": "2.9.4",
+            "version": "2.9.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "7c28bf98472657d5ab645fcaeea680917727fd28"
+                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/7c28bf98472657d5ab645fcaeea680917727fd28",
-                "reference": "7c28bf98472657d5ab645fcaeea680917727fd28",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/f6376070f17ac83465b97651d9645b9860dbac0c",
+                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c",
                 "shasum": ""
             },
             "require": {
@@ -3224,6 +3224,7 @@
                 "phpstan/phpstan": "^2.4"
             },
             "conflict": {
+                "driftingly/rector-laravel": "*",
                 "rector/rector-doctrine": "*",
                 "rector/rector-downgrade-php": "*",
                 "rector/rector-pest": "*",
@@ -3253,7 +3254,7 @@
             ],
             "support": {
                 "issues": "https://github.com/rectorphp/rector/issues",
-                "source": "https://github.com/rectorphp/rector/tree/2.9.4"
+                "source": "https://github.com/rectorphp/rector/tree/2.9.7"
             },
             "funding": [
                 {
@@ -3261,7 +3262,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T22:25:11+00:00"
+            "time": "2026-12-18T15:21:15+00:00"
         },
         {
             "name": "sebastian/cli-parser",
