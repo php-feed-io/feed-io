@@ -87,6 +87,27 @@ foreach( $result->getItemsSince() as $item ) {
 
 ```
 
+To send custom or conditional headers, pass a header array as the fourth argument:
+
+```php
+$result = $feedIo->read(
+    $url,
+    $feed,
+    $modifiedSince,
+    [
+        'If-None-Match' => '"feed-v1"',
+        'X-Custom-Header' => 'custom-value',
+    ]
+);
+```
+
+Header values can be strings or arrays of strings, as accepted by PSR-7. When
+`$modifiedSince` is set, feed-io generates `If-Modified-Since` unless that header
+is already supplied explicitly. An `If-None-Match` or `If-Modified-Since` header
+uses the HEAD/GET 304 flow. Headers are preserved across redirects to the same
+origin; `Authorization`, `Proxy-Authorization`, `Cookie`, and `Set-Cookie` are
+removed before requests to a different origin.
+
 You can also mix several filters to exclude items according to your needs:
 
 ```php

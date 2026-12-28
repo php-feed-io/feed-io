@@ -16,11 +16,16 @@ class Client implements ClientInterface
 {
     /**
      * @param  string                            $path
-     * @param  \DateTime                         $modifiedSince
+     * @param  \DateTime|null                    $modifiedSince
+     * @param  array<string, string|string[]>    $headers
      * @return \FeedIo\Adapter\ResponseInterface
      *@throws \FeedIo\Adapter\NotFoundException
      */
-    public function getResponse(string $path, ?DateTime $modifiedSince = null): ResponseInterface
+    public function getResponse(
+        string $path,
+        ?DateTime $modifiedSince = null,
+        array $headers = []
+    ): ResponseInterface
     {
         if (file_exists($path)) {
             return new Response(

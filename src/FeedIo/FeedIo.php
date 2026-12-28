@@ -116,16 +116,22 @@ class FeedIo
      * @param string $url
      * @param FeedInterface|null $feed
      * @param DateTime|null $modifiedSince
+     * @param array<string, string|string[]> $headers
      * @return Result
      */
-    public function read(string $url, ?FeedInterface $feed = null, ?DateTime $modifiedSince = null): Result
+    public function read(
+        string $url,
+        ?FeedInterface $feed = null,
+        ?DateTime $modifiedSince = null,
+        array $headers = []
+    ): Result
     {
         if (is_null($feed)) {
             $feed = new Feed();
         }
 
         $this->logAction($feed, "read access : $url into a feed instance");
-        $result = $this->reader->read($url, $feed, $modifiedSince);
+        $result = $this->reader->read($url, $feed, $modifiedSince, $headers);
 
         $this->specification->getFixerSet()->correct($result);
 

@@ -137,6 +137,32 @@ class ReaderTest extends TestCase
         $this->assertEquals(null, $result->getModifiedSince());
     }
 
+    public function testReadPropagatesCustomHeaders(): void
+    {
+        $client = $this->createMock('\FeedIo\Adapter\ClientInterface');
+        $response = $this->createMock('\FeedIo\Adapter\ResponseInterface');
+        $response->method('getBody')->willReturn('<rss></rss>');
+        $response->method('isModified')->willReturn(false);
+        $modifiedSince = new \DateTime();
+
+        $client->expects($this->once())
+            ->method('getResponse')
+            ->with(
+                'http://localhost',
+                $modifiedSince,
+                ['If-None-Match' => '"feed-v1"', 'X-Custom' => 'value']
+            )
+            ->willReturn($response);
+
+        $reader = new Reader($client, new NullLogger());
+        $reader->read(
+            'http://localhost',
+            new Feed(),
+            $modifiedSince,
+            ['If-None-Match' => '"feed-v1"', 'X-Custom' => 'value']
+        );
+    }
+
     public function testReadException()
     {
         $reader = new Reader($this->getFaultyClientMock(), new NullLogger());

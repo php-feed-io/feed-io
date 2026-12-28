@@ -60,6 +60,73 @@ class ClientTest extends TestCase
         $this->assertEquals(304, $response->getStatusCode());
     }
 
+    public function testGetResponseWithETagReturns304(): void
+    {
+        $headResponse = new PsrResponse(304);
+
+        $this->psrClient
+            ->expects($this->once())
+            ->method('sendRequest')
+            ->with($this->callback(function (RequestInterface $request) {
+                return $request->getMethod() === 'HEAD'
+                    && $request->getHeaderLine('If-None-Match') === '"feed-v1"';
+            }))
+            ->willReturn($headResponse);
+
+        $response = $this->client->getResponse(
+            'https://example.com/feed.xml',
+            null,
+            ['If-None-Match' => '"feed-v1"']
+        );
+
+        $this->assertEquals(304, $response->getStatusCode());
+    }
+
+    public function testCustomHeadersReachHeadAndGetRequests(): void
+    {
+        $headResponse = new PsrResponse(200);
+        $getResponse = new PsrResponse(200, [], 'feed content');
+
+        $this->psrClient
+            ->expects($this->exactly(2))
+            ->method('sendRequest')
+            ->willReturnCallback(function (RequestInterface $request) use ($headResponse, $getResponse) {
+                $this->assertEquals('custom-value', $request->getHeaderLine('X-Custom'));
+
+                return $request->getMethod() === 'HEAD' ? $headResponse : $getResponse;
+            });
+
+        $response = $this->client->getResponse(
+            'https://example.com/feed.xml',
+            new DateTime('2025-01-01'),
+            ['X-Custom' => 'custom-value']
+        );
+
+        $this->assertEquals('feed content', $response->getBody());
+    }
+
+    public function testExplicitIfModifiedSinceTakesPrecedence(): void
+    {
+        $headResponse = new PsrResponse(304);
+        $modifiedSince = new DateTime('2025-01-01');
+
+        $this->psrClient
+            ->expects($this->once())
+            ->method('sendRequest')
+            ->with($this->callback(function (RequestInterface $request) {
+                return $request->getHeaderLine('If-Modified-Since') === 'Wed, 31 Dec 2025 00:00:00 +0000';
+            }))
+            ->willReturn($headResponse);
+
+        $response = $this->client->getResponse(
+            'https://example.com/feed.xml',
+            $modifiedSince,
+            ['if-modified-since' => 'Wed, 31 Dec 2025 00:00:00 +0000']
+        );
+
+        $this->assertEquals(304, $response->getStatusCode());
+    }
+
     public function testGetResponseWithModifiedSinceButFeedChanged(): void
     {
         $modifiedSince = new DateTime('2025-01-01');
@@ -193,6 +260,69 @@ class ClientTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
     }
 
+    public function testHeadersSurviveSameOriginRedirect(): void
+    {
+        $redirectResponse = new PsrResponse(301, ['Location' => 'https://example.com/feed.xml']);
+        $finalResponse = new PsrResponse(200, [], 'content');
+
+        $this->psrClient
+            ->expects($this->exactly(2))
+            ->method('sendRequest')
+            ->willReturnCallback(function (RequestInterface $request) use ($redirectResponse, $finalResponse) {
+                $this->assertEquals('custom-value', $request->getHeaderLine('X-Custom'));
+                $this->assertEquals('******', $request->getHeaderLine('Authorization'));
+
+                return $request->getUri()->getPath() === '/old.xml'
+                    ? $redirectResponse
+                    : $finalResponse;
+            });
+
+        $response = $this->client->getResponse(
+            'https://example.com/old.xml',
+            null,
+            [
+                'X-Custom' => 'custom-value',
+                'Authorization' => '******',
+            ]
+        );
+
+        $this->assertEquals(200, $response->getStatusCode());
+    }
+
+    public function testSensitiveHeadersAreNotLeakedAcrossOrigins(): void
+    {
+        $redirectResponse = new PsrResponse(301, ['Location' => 'https://other.example/feed.xml']);
+        $finalResponse = new PsrResponse(200, [], 'content');
+
+        $this->psrClient
+            ->expects($this->exactly(2))
+            ->method('sendRequest')
+            ->willReturnCallback(function (RequestInterface $request) use ($redirectResponse, $finalResponse) {
+                $this->assertEquals('custom-value', $request->getHeaderLine('X-Custom'));
+
+                if ($request->getUri()->getHost() === 'example.com') {
+                    $this->assertEquals('******', $request->getHeaderLine('Authorization'));
+                    return $redirectResponse;
+                }
+
+                $this->assertFalse($request->hasHeader('Authorization'));
+                $this->assertFalse($request->hasHeader('Cookie'));
+                return $finalResponse;
+            });
+
+        $response = $this->client->getResponse(
+            'https://example.com/feed.xml',
+            null,
+            [
+                'X-Custom' => 'custom-value',
+                'Authorization' => '******',
+                'Cookie' => 'session=secret',
+            ]
+        );
+
+        $this->assertEquals(200, $response->getStatusCode());
+    }
+
     public function testGetResponseWithEmptyLocationHeaderThrowsException(): void
     {
         $redirectResponse = new PsrResponse(301, ['Location' => '']);
@@ -271,7 +401,7 @@ class ClientTest extends TestCase
         $reflection = new \ReflectionClass($this->client);
         $method = $reflection->getMethod('request');
         
-        $response = $method->invoke($this->client, 'HEAD', 'https://example.com/old-feed.xml', null, 0);
+        $response = $method->invoke($this->client, 'HEAD', 'https://example.com/old-feed.xml', [], 0);
         
         $this->assertEquals(200, $response->getStatusCode());
     }

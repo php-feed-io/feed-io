@@ -17,9 +17,14 @@ interface ClientInterface
     /**
      * @param  string                               $url
      * @param  DateTime|null                        $modifiedSince
+     * @param  array<string, string|string[]>       $headers
      * @throws \FeedIo\Adapter\NotFoundException
      * @throws \FeedIo\Adapter\ServerErrorException
      * @return \FeedIo\Adapter\ResponseInterface
      */
-    public function getResponse(string $url, ?DateTime $modifiedSince = null): ResponseInterface;
+    public function getResponse(
+        string $url,
+        ?DateTime $modifiedSince = null,
+        array $headers = []
+    ): ResponseInterface;
 }

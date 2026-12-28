@@ -61,15 +61,21 @@ class Reader
      * @param string $url
      * @param FeedInterface $feed
      * @param DateTime|null $modifiedSince
+     * @param array<string, string|string[]> $headers
      * @return Result
      */
-    public function read(string $url, FeedInterface $feed, ?DateTime $modifiedSince = null): Result
+    public function read(
+        string $url,
+        FeedInterface $feed,
+        ?DateTime $modifiedSince = null,
+        array $headers = []
+    ): Result
     {
         $this->logger->debug("start reading {$url}");
 
         try {
             $this->logger->info("hitting {$url}");
-            $response = $this->client->getResponse($url, $modifiedSince);
+            $response = $this->client->getResponse($url, $modifiedSince, $headers);
             $feed->setLink($url);
             $document = $this->handleResponse($response, $feed);
 
