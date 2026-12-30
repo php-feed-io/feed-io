@@ -321,6 +321,44 @@ class NodeTest extends TestCase
         );
     }
 
+    public function testSetHostInContentDoesNotModifySrcAndHrefQueryParameters(): void
+    {
+        $links = '<a href="https://twitter.com/user/status/1?ref_src=twsrc%5Etfw">Tweet</a>'
+            . '<a href="https://example.org/search?q=php&amp;src=typed_query">Search</a>'
+            . '<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fuser%2Fposts%2F1"></iframe>'
+            . '<img src="https://example.org/resize.php?src=/images/photo.png">'
+            . '<a href="https://example.org/list?src=#top">List</a>';
+
+        $item = new Item();
+        $item->setLink('https://example.com/dir/page.html');
+        $item->setContent($links . '<a href="/about?src=rss">About</a>');
+
+        $item->setHostInContent('https://example.com');
+
+        $this->assertSame($links . '<a href="https://example.com/about?src=rss">About</a>', $item->getContent());
+    }
+
+    public function testSetHostInContentDoesNotModifySrcAndHrefQueryParametersInElements(): void
+    {
+        $links = '<a href="https://twitter.com/user/status/1?ref_src=twsrc%5Etfw">Tweet</a>'
+            . '<a href="https://example.org/search?q=php&amp;src=typed_query">Search</a>'
+            . '<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fuser%2Fposts%2F1"></iframe>'
+            . '<img src="https://example.org/resize.php?src=/images/photo.png">'
+            . '<a href="https://example.org/list?src=#top">List</a>';
+
+        $item = new Item();
+        $item->setLink('https://example.com/dir/page.html');
+
+        $element = $item->newElement();
+        $element->setName('content:encoded');
+        $element->setValue($links . '<img src="/photo.png">');
+        $item->addElement($element);
+
+        $item->setHostInContent('https://example.com');
+
+        $this->assertSame($links . '<img src="https://example.com/photo.png">', $item->getValue('content:encoded'));
+    }
+
     public function testSetHostInContentRewritesRootRelativeLinksInElements(): void
     {
         $item = new Item();

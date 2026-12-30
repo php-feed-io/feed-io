@@ -217,7 +217,7 @@ class Node implements NodeInterface, ElementsAwareInterface, ArrayableInterface
             return $this;
         }
         // Replaced links like href="/aaa/bbb.xxx"
-        $pattern = '(<\s*[^>]*)(href=|src=)(.?)(\/[^\/])(?!(.(?!<code))*<\/code>)';
+        $pattern = '(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(\/[^\/])(?!(.(?!<code))*<\/code>)';
         $this->pregReplaceInProperty('content', $pattern, '\1\2\3'.$host.'\4');
         $this->pregReplaceInProperty('description', $pattern, '\1\2\3'.$host.'\4');
 
@@ -225,7 +225,7 @@ class Node implements NodeInterface, ElementsAwareInterface, ArrayableInterface
         $itemLink = implode("/", array_slice(explode("/", $itemFullLink ?? ''), 0, -1))."/";
 
         // Replaced links like href="#aaa/bbb.xxx"
-        $pattern = '(<\s*[^>]*)(href=|src=)(.?)(#)(?!(.(?!<code))*<\/code>)';
+        $pattern = '(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(#)(?!(.(?!<code))*<\/code>)';
         $this->pregReplaceInProperty('content', $pattern, '\1\2\3'.$itemFullLink.'\4');
         $this->pregReplaceInProperty('description', $pattern, '\1\2\3'.$itemFullLink.'\4');
 
@@ -235,16 +235,16 @@ class Node implements NodeInterface, ElementsAwareInterface, ArrayableInterface
         }
 
         // Replaced links like href="aaa/bbb.xxx"
-        $pattern = '(<\s*[^>]*)(href=|src=)(.?)(\w+\b)(?![:])(?!(.(?!<code))*<\/code>)';
+        $pattern = '(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(\w+\b)(?![:])(?!(.(?!<code))*<\/code>)';
         $this->pregReplaceInProperty('content', $pattern, '\1\2\3'.$itemLink.'\4');
         $this->pregReplaceInProperty('description', $pattern, '\1\2\3'.$itemLink.'\4');
 
         // Apply the same rewriting to elements that contain HTML (e.g. content:encoded).
         // Step 3 (resolveRelativePathLinksInContent) already ran for elements above;
         // here we handle the remaining root-relative, fragment, and bare-word patterns.
-        $rootPattern = '~(<\s*[^>]*)(href=|src=)(.?)(\/[^\/])(?!(.(?!<code))*<\/code>)~';
-        $hashPattern = '~(<\s*[^>]*)(href=|src=)(.?)(#)(?!(.(?!<code))*<\/code>)~';
-        $wordPattern = '~(<\s*[^>]*)(href=|src=)(.?)(\w+\b)(?![:])(?!(.(?!<code))*<\/code>)~';
+        $rootPattern = '~(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(\/[^\/])(?!(.(?!<code))*<\/code>)~';
+        $hashPattern = '~(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(#)(?!(.(?!<code))*<\/code>)~';
+        $wordPattern = '~(<\s*[^>]*)(?<![\w?&;#])(href=|src=)(.?)(\w+\b)(?![:])(?!(.(?!<code))*<\/code>)~';
         foreach ($this->getAllElements() as $element) {
             $value = $element->getValue();
             if ($value === null || preg_match('~(?:href|src)=~i', $value) !== 1) {
