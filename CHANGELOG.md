@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - RSS Author generation now follows the RSS 2.0 email-first format, while preserving name-only fallback behavior.(#180)
 
 ### Fixed
+- fix: keep query parameters whose name ends in `src` or `href`, such as `?ref_src=` in links to tweets, as they are when resolving relative links in item content
 
 ## Released
 ## [v7.0.0] - 2026-12-23
